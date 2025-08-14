@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Thai Tones</title>
+<style>
+  :root{
+    --yellow:#f4c20d;
+    --green:#34a853;
+    --blue:#4285f4;
+    --gray:#444;
+    --orange:#f39c12;
+  }
+  body{
+    margin:0;
+    background:#fff;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    color:#222;
+    display:grid;
+    place-items:center;
+    min-height:100vh;
+  }
+  .container {
+    display: flex;
+    width: min(1200px, 95vw);
+    gap: 2rem;
+  }
+  .wrap{
+    width:min(900px, 60vw);
+    aspect-ratio: 2 / 1;
+    position: relative;
+  }
+  .title {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 42px;
+    font-weight: 800;
+    color: #333;
+  }
+  .legend {
+    width: min(300px, 30vw);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* Base line style */
+  .line{
+    fill:none;
+    stroke-linecap:round;
+    stroke-width:10;
+    filter: drop-shadow(0 1px 0 rgba(0,0,0,.15));
+  }
+
+  /* Glow copies (overlay paths) */
+  .glow{
+    fill:none;
+    stroke:#fff;
+    stroke-width:12;
+    stroke-linecap:round;
+    opacity:0;
+    pointer-events:none;
+    filter: url(#softGlow);
+  }
+
+  /* Label tags */
+  .tag { 
+    font-weight:800; 
+    font-size:36px; 
+    opacity:.85; 
+    pointer-events: none;
+  }
+  .legend-item {
+    margin-bottom: 1rem;
+    padding: 0.7rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.08);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+  .legend-item:hover {
+    transform: translateY(-3px);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="wrap">
+    <div class="title">Thai Tones</div>
+    <svg viewBox="0 0 1200 600" width="100%" height="100%" aria-labelledby="title desc" role="img">
+      <title id="title">Thai Tone Diagram</title>
+      <desc id="desc">Five curved lines labeled Falling, High, Rising, Mid, and Low.</desc>
+
+      <!-- subtle background -->
+      <rect x="0" y="0" width="1200" height="600" fill="#fff"/>
+
+      <!-- Axes -->
+      <g stroke="#000" stroke-width="6">
+        <path d="M 80 40 L 80 560" fill="none" marker-start="url(#arrowUp)"/>
+        <path d="M 60 540 L 1140 540" fill="none" marker-end="url(#arrowRight)"/>
+      </g>
+
+      <!-- Labels on the field -->
+      <text x="230" y="120" class="tag" fill="var(--yellow)">FALLING</text>
+      <text x="835" y="110" class="tag" fill="var(--green)">HIGH</text>
+      <text x="950" y="350" class="tag" fill="var(--blue)">RISING</text>
+      <text x="270" y="350" class="tag" fill="#333">MID</text>
+      <text x="835" y="480" class="tag" fill="var(--orange)">LOW</text>
+
+      <!-- Filters & markers -->
+      <defs>
+        <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="4" result="blur"/>
+          <feComponentTransfer>
+            <feFuncA type="linear" slope="0.8"/>
+          </feComponentTransfer>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <marker id="arrowUp" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto">
+          <path d="M6 0 L12 12 L6 9 L0 12 Z" fill="#000" transform="rotate(-90 6 6)"/>
+        </marker>
+        <marker id="arrowRight" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto">
+          <path d="M0 0 L12 6 L0 12 L3 6 Z" fill="#000"/>
+        </marker>
+      </defs>
+
+      <!-- ==== LINES (each has a visible colored path + a hidden glow twin) ==== -->
+      <!-- Falling (yellow) -->
+      <path id="line-falling" class="line" stroke="var(--yellow)"
+            d="M 100 250 C 360 120 640 160 820 300 S 1040 470 1100 480"/>
+      <path id="glow-falling" class="glow"
+            d="M 100 250 C 360 120 640 160 820 300 S 1040 470 1100 480"/>
+
+      <!-- High (green) -->
+      <path id="line-high" class="line" stroke="var(--green)"
+            d="M 100 260 C 420 180 760 140 1100 170"/>
+      <path id="glow-high" class="glow"
+            d="M 100 260 C 420 180 760 140 1100 170"/>
+
+      <!-- Rising (blue) -->
+      <path id="line-rising" class="line" stroke="var(--blue)"
+            d="M 100 420 C 340 520 600 520 800 380 S 1020 210 1100 130"/>
+      <path id="glow-rising" class="glow"
+            d="M 100 420 C 340 520 600 520 800 380 S 1020 210 1100 130"/>
+
+      <!-- Mid (gray) - made slightly curved for better animation -->
+      <path id="line-mid" class="line" stroke="var(--gray)"
+            d="M 100 280 C 400 278 800 282 1100 280"/>
+      <path id="glow-mid" class="glow"
+            d="M 100 280 C 400 278 800 282 1100 280"/>
+
+      <!-- Low (orange) -->
+      <path id="line-low" class="line" stroke="var(--orange)"
+            d="M 100 420 C 360 500 640 520 1100 520"/>
+      <path id="glow-low" class="glow"
+            d="M 100 420 C 360 500 640 520 1100 520"/>
+    </svg>
+  </div>
+
+  <div class="legend">
+    <div id="legend-saaman" class="legend-item" style="background-color: var(--gray); color: white;">1. Saaman (MID)</div>
+    <div id="legend-eek" class="legend-item" style="background-color: var(--orange); color: white;">2. Eek (LOW)</div>
+    <div id="legend-thoo" class="legend-item" style="background-color: var(--yellow); color: black;">3. Thoo (FALLING)</div>
+    <div id="legend-trii" class="legend-item" style="background-color: var(--green); color: white;">4. Trii (HIGH)</div>
+    <div id="legend-jattawaa" class="legend-item" style="background-color: var(--blue); color: white;">5. Jattawaa (RISING)</div>
+  </div>
+</div>
+
+<script>
+/*
+  Click-to-glow:
+  Clicking legend items triggers glow animation on corresponding lines
+*/
+(function(){
+  const DURATION_MS = 1200; // Increased duration for better visibility
+
+  function prepGlow(glow){
+    const len = glow.getTotalLength();
+    glow.style.strokeDasharray = len;
+    glow.style.strokeDashoffset = len;
+    return len;
+  }
+
+  function playGlow(glow){
+    const len = prepGlow(glow);
+    
+    // Reset any existing transition
+    glow.style.transition = "none";
+    glow.style.opacity = 0;
+    glow.style.strokeDashoffset = len;
+
+    // Force reflow
+    void glow.getBoundingClientRect();
+
+    // Start the animation
+    glow.style.transition = `stroke-dashoffset ${DURATION_MS}ms ease-out, opacity 200ms ease-in`;
+    glow.style.strokeDashoffset = 0;
+    glow.style.opacity = 0.9;
+
+    // After the sweep, fade out
+    setTimeout(() => {
+      glow.style.transition = "opacity 400ms ease-out";
+      glow.style.opacity = 0;
+    }, DURATION_MS - 200);
+  }
+
+  // Wire up legend items to their corresponding lines
+  const legendPairs = [
+    ["legend-saaman", "glow-mid"],
+    ["legend-eek", "glow-low"],
+    ["legend-thoo", "glow-falling"],
+    ["legend-trii", "glow-high"],
+    ["legend-jattawaa", "glow-rising"]
+  ];
+
+  legendPairs.forEach(([legendId, glowId])=>{
+    const legendItem = document.getElementById(legendId);
+    const glow = document.getElementById(glowId);
+    if (legendItem && glow) {
+      prepGlow(glow);
+      legendItem.addEventListener("click", ()=> {
+        console.log(`Clicked ${legendId}, animating ${glowId}`); // Debug log
+        playGlow(glow);
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>
